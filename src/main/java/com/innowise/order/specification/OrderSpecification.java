@@ -1,13 +1,13 @@
 package com.innowise.order.specification;
 
-import com.innowise.order.entity.Status
+import com.innowise.order.entity.Status;
 import com.innowise.order.entity.Order;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
-public class    OrderSpecification {
+public class OrderSpecification {
     public static Specification<Order> hasStatuses(List<Status> statuses) {
         return (root, query, cb) -> (statuses == null || statuses.isEmpty())
                 ? cb.conjunction() : root.get("status").in(statuses);
