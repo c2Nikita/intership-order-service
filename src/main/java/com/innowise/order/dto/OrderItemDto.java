@@ -17,11 +17,9 @@ public class OrderItemDto {
     @NotNull()
     private Long itemId;
 
-    @NotNull()
     @Size()
     private String itemName;
 
-    @NotNull()
     @Positive()
     private BigDecimal price;
 

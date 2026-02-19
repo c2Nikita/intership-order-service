@@ -23,8 +23,8 @@ public interface UserClient {
     default UserDto getUserFallback(Long id, Throwable t) {
         UserDto fallback = new UserDto();
         fallback.setId(id);
-        fallback.setFirstName(FIRST_NAME);
-        fallback.setLastName(LAST_NAME);
+        fallback.setName(FIRST_NAME);
+        fallback.setSurname(LAST_NAME);
         return fallback;
     }
 
