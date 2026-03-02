@@ -1,6 +1,6 @@
 package com.innowise.order.config;
 
-import com.innowise.order.security.JwtFilter;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -11,6 +11,7 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import com.innowise.security.CommonJwtFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -18,10 +19,13 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Profile("!test")
 public class SecurityConfig {
 
-    private final JwtFilter jwtFilter;
+    private final CommonJwtFilter commonJwtFilter;
 
-    public SecurityConfig(JwtFilter jwtFilter) {
-        this.jwtFilter = jwtFilter;
+    @Value("${internal.api.key}")
+    private String internalApiKey;
+
+    public SecurityConfig(CommonJwtFilter commonJwtFilter) {
+        this.commonJwtFilter = commonJwtFilter;
     }
 
     @Bean
@@ -35,7 +39,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .anyRequest().authenticated()
                 )
-                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(commonJwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
